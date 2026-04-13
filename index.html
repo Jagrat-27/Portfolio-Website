@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jagrat Pandya — Full-Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --p:#7F77DD;--pt:#534AB7;--pp:#EEEDFE;--pp2:#CECBF6;
+      --tl:#1D9E75;--tlp:#E1F5EE;
+      --am:#EF9F27;--amp:#FAEEDA;
+      --co:#D85A30;--cop:#FAECE7;
+      --bg:#f8f7ff;--card:#ffffff;--text:#1a1a2e;--muted:#6b6b85;--border:#e2e0f0;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+    .hero{
+      background:linear-gradient(135deg,#1a1a2e 0%,#2d2b5e 50%,#1a1a2e 100%);
+      min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      position:relative;overflow:hidden;padding:2rem;
+    }
+    .hero::before{
+      content:'';position:absolute;inset:0;
+      background:radial-gradient(ellipse at 20% 50%,rgba(127,119,221,0.15) 0%,transparent 60%),
+                 radial-gradient(ellipse at 80% 20%,rgba(29,158,117,0.1) 0%,transparent 50%);
+    }
+    .grid-bg{
+      position:absolute;inset:0;
+      background-image:linear-gradient(rgba(127,119,221,0.05) 1px,transparent 1px),
+                       linear-gradient(90deg,rgba(127,119,221,0.05) 1px,transparent 1px);
+      background-size:50px 50px;
+    }
+    .floating-orbs{position:absolute;inset:0;pointer-events:none}
+    .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:0.15;animation:float 8s ease-in-out infinite}
+    .orb1{width:400px;height:400px;background:#7F77DD;top:-100px;left:-100px;animation-delay:0s}
+    .orb2{width:300px;height:300px;background:#1D9E75;bottom:-50px;right:50px;animation-delay:3s}
+    .orb3{width:200px;height:200px;background:#EF9F27;top:50%;right:20%;animation-delay:5s}
+    @keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+
+    .hero-content{position:relative;z-index:1;text-align:center;max-width:800px}
+    .avatar{
+      width:120px;height:120px;border-radius:50%;margin:0 auto 1.5rem;
+      background:linear-gradient(135deg,#7F77DD,#1D9E75);
+      display:flex;align-items:center;justify-content:center;
+      font-size:40px;font-weight:700;color:#fff;
+      border:3px solid rgba(127,119,221,0.5);
+      animation:pulse-ring 3s ease-in-out infinite;
+      position:relative;
+    }
+    .avatar::after{
+      content:'';position:absolute;inset:-8px;border-radius:50%;
+      border:1px solid rgba(127,119,221,0.3);animation:pulse-ring 3s ease-in-out infinite 0.5s
+    }
+    @keyframes pulse-ring{0%,100%{box-shadow:0 0 0 0 rgba(127,119,221,0.4)}50%{box-shadow:0 0 0 20px rgba(127,119,221,0)}}
+    .badge-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
+    .badge{
+      padding:4px 12px;border-radius:20px;font-size:11px;font-weight:500;letter-spacing:0.5px;
+      background:rgba(127,119,221,0.2);color:#AFA9EC;border:1px solid rgba(127,119,221,0.3)
+    }
+    .badge.green{background:rgba(29,158,117,0.2);color:#5DCAA5;border-color:rgba(29,158,117,0.3)}
+    .hero-name{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:700;color:#fff;letter-spacing:-1px;line-height:1.1;margin-bottom:0.75rem}
+    .hero-name span{background:linear-gradient(135deg,#AFA9EC,#5DCAA5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hero-title{font-size:1.2rem;color:#AFA9EC;margin-bottom:1.5rem;font-weight:400}
+    .hero-desc{font-size:0.95rem;color:#8887aa;max-width:500px;margin:0 auto 2rem;line-height:1.7}
+    .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .btn-primary{
+      padding:12px 28px;background:linear-gradient(135deg,#7F77DD,#534AB7);color:#fff;
+      border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;
+      transition:transform 0.2s,box-shadow 0.2s;font-family:'Inter',sans-serif;
+    }
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(127,119,221,0.4)}
+    .btn-outline{
+      padding:12px 28px;background:transparent;color:#AFA9EC;
+      border:1px solid rgba(127,119,221,0.4);border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;
+      transition:all 0.2s;font-family:'Inter',sans-serif;
+    }
+    .btn-outline:hover{background:rgba(127,119,221,0.1);border-color:rgba(127,119,221,0.7)}
+    .scroll-indicator{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);animation:bounce 2s infinite}
+    @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+    .scroll-dot{width:6px;height:6px;background:#AFA9EC;border-radius:50%;margin:4px auto}
+
+    .section{padding:5rem 2rem;max-width:900px;margin:0 auto}
+    .section-label{
+      display:inline-flex;align-items:center;gap:8px;
+      font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;
+      color:var(--p);margin-bottom:0.75rem
+    }
+    .section-label::before{content:'';width:24px;height:1px;background:var(--p)}
+    .section-title{font-size:clamp(1.75rem,4vw,2.5rem);font-weight:700;color:var(--text);margin-bottom:2.5rem;letter-spacing:-0.5px}
+
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+    .about-text p{color:var(--muted);line-height:1.8;margin-bottom:1rem;font-size:0.95rem}
+    .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .stat-card{
+      background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.25rem;
+      text-align:center;transition:transform 0.2s,box-shadow 0.2s;
+    }
+    .stat-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(127,119,221,0.12)}
+    .stat-num{font-size:2rem;font-weight:700;background:linear-gradient(135deg,#7F77DD,#1D9E75);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .stat-label{font-size:12px;color:var(--muted);margin-top:4px}
+
+    .skills-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+    .skill-category{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;transition:transform 0.2s}
+    .skill-category:hover{transform:translateY(-3px)}
+    .cat-header{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem}
+    .cat-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+    .cat-title{font-size:14px;font-weight:600;color:var(--text)}
+    .skill-tags{display:flex;flex-wrap:wrap;gap:6px}
+    .skill-tag{
+      padding:5px 12px;border-radius:20px;font-size:12px;font-weight:500;
+      background:#f0efff;color:#534AB7;border:1px solid #CECBF6;
+      transition:all 0.2s;cursor:default;
+    }
+    .skill-tag:hover{background:#CECBF6;transform:scale(1.05)}
+    .skill-tag.teal{background:#E1F5EE;color:#0F6E56;border-color:#9FE1CB}
+    .skill-tag.teal:hover{background:#9FE1CB}
+    .skill-tag.amber{background:#FAEEDA;color:#854F0B;border-color:#FAC775}
+    .skill-tag.amber:hover{background:#FAC775}
+    .skill-tag.coral{background:#FAECE7;color:#993C1D;border-color:#F5C4B3}
+    .skill-tag.coral:hover{background:#F5C4B3}
+
+    .soft-skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:1.5rem}
+    .soft-card{
+      background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;
+      display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;
+      transition:transform 0.2s,box-shadow 0.2s;
+    }
+    .soft-card:hover{transform:translateY(-4px);box-shadow:0 10px 25px rgba(127,119,221,0.1)}
+    .soft-icon{font-size:28px}
+    .soft-name{font-size:13px;font-weight:600;color:var(--text)}
+    .soft-desc{font-size:11px;color:var(--muted);line-height:1.5}
+
+    .exp-card{
+      background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;
+      position:relative;overflow:hidden;
+    }
+    .exp-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#7F77DD,#1D9E75)}
+    .exp-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:1rem}
+    .exp-title{font-size:1.1rem;font-weight:600;color:var(--text)}
+    .exp-company{font-size:14px;color:var(--p);font-weight:500;margin-top:2px}
+    .exp-date{
+      font-size:12px;color:var(--muted);background:#f5f4ff;border:1px solid #e2e0f0;
+      padding:4px 10px;border-radius:20px;font-family:'JetBrains Mono',monospace;white-space:nowrap;
+    }
+    .exp-bullets{list-style:none;margin-top:1rem}
+    .exp-bullets li{
+      font-size:13.5px;color:var(--muted);padding:6px 0 6px 20px;position:relative;line-height:1.6;border-bottom:1px solid #f5f4ff
+    }
+    .exp-bullets li::before{content:'▸';position:absolute;left:0;color:var(--p);font-size:12px;top:7px}
+    .exp-bullets li:last-child{border-bottom:none}
+
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+    .proj-card{
+      background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;
+      transition:transform 0.25s,box-shadow 0.25s;cursor:default;position:relative;overflow:hidden;
+    }
+    .proj-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(127,119,221,0.15)}
+    .proj-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:1rem}
+    .proj-name{font-size:1rem;font-weight:600;color:var(--text);margin-bottom:6px}
+    .proj-stack{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
+    .stack-pill{font-size:10px;padding:3px 8px;border-radius:10px;background:#f0efff;color:#534AB7;border:1px solid #CECBF6;font-family:'JetBrains Mono',monospace}
+    .proj-desc{font-size:12.5px;color:var(--muted);line-height:1.7}
+    .proj-link{
+      display:inline-flex;align-items:center;gap:4px;margin-top:12px;
+      font-size:12px;color:var(--p);font-weight:500;text-decoration:none;transition:gap 0.2s;
+    }
+    .proj-link:hover{gap:8px}
+
+    .edu-card{
+      background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.75rem;
+      display:flex;gap:1.5rem;align-items:flex-start;
+    }
+    .edu-icon{
+      width:50px;height:50px;border-radius:12px;flex-shrink:0;
+      background:linear-gradient(135deg,#EEEDFE,#CECBF6);
+      display:flex;align-items:center;justify-content:center;font-size:22px;
+    }
+    .edu-degree{font-size:1rem;font-weight:600;color:var(--text)}
+    .edu-school{font-size:14px;color:var(--p);margin:4px 0}
+    .edu-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+    .edu-pill{font-size:11px;padding:3px 10px;border-radius:20px;background:#f5f4ff;color:var(--muted);border:1px solid var(--border)}
+    .edu-pill.highlight{background:#EEEDFE;color:#534AB7;border-color:#CECBF6;font-weight:500}
+
+    .contact-section{
+      background:linear-gradient(135deg,#1a1a2e 0%,#2d2b5e 100%);
+      padding:4rem 2rem;text-align:center;position:relative;overflow:hidden;
+    }
+    .contact-section::before{
+      content:'';position:absolute;inset:0;
+      background:radial-gradient(ellipse at 50% 0%,rgba(127,119,221,0.2),transparent 60%)
+    }
+    .contact-section h2{font-size:2rem;font-weight:700;color:#fff;margin-bottom:0.5rem;position:relative}
+    .contact-section p{color:#8887aa;margin-bottom:2rem;position:relative}
+    .contact-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+    .contact-btn{
+      display:flex;align-items:center;gap:8px;padding:12px 20px;
+      border-radius:10px;font-size:13px;font-weight:500;text-decoration:none;transition:all 0.2s;
+      border:1px solid rgba(127,119,221,0.3);background:rgba(127,119,221,0.1);color:#AFA9EC;
+    }
+    .contact-btn:hover{background:rgba(127,119,221,0.25);transform:translateY(-2px);border-color:rgba(127,119,221,0.6)}
+    .c-icon{font-size:16px}
+
+    nav{
+      position:fixed;top:0;left:0;right:0;z-index:100;
+      background:rgba(26,26,46,0.85);backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(127,119,221,0.15);
+      display:flex;align-items:center;justify-content:space-between;
+      padding:0.75rem 2rem;
+    }
+    .nav-brand{font-size:16px;font-weight:700;color:#AFA9EC;font-family:'JetBrains Mono',monospace}
+    .nav-links{display:flex;gap:24px}
+    .nav-link{font-size:13px;color:#8887aa;cursor:pointer;transition:color 0.2s;text-decoration:none}
+    .nav-link:hover{color:#AFA9EC}
+
+    .divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:0 2rem}
+
+    .animate-in{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+    .animate-in.visible{opacity:1;transform:translateY(0)}
+
+    .typing-cursor{display:inline-block;width:3px;height:1.1em;background:#7F77DD;margin-left:4px;animation:blink 1s step-end infinite;vertical-align:text-bottom}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+    .code-accent{
+      font-family:'JetBrains Mono',monospace;font-size:12px;
+      color:#5DCAA5;background:rgba(29,158,117,0.1);
+      padding:2px 8px;border-radius:4px;border:1px solid rgba(29,158,117,0.2);
+    }
+
+    @media(max-width:640px){
+      .about-grid{grid-template-columns:1fr}
+      .edu-card{flex-direction:column}
+      .nav-links{display:none}
+      .hero-name{font-size:2.2rem}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">&lt;jagrat /&gt;</div>
+  <div class="nav-links">
+    <a class="nav-link" href="#about">About</a>
+    <a class="nav-link" href="#skills">Skills</a>
+    <a class="nav-link" href="#experience">Experience</a>
+    <a class="nav-link" href="#projects">Projects</a>
+    <a class="nav-link" href="#education">Education</a>
+    <a class="nav-link" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="grid-bg"></div>
+  <div class="floating-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="avatar">JP</div>
+    <div class="badge-row">
+      <span class="badge">Full-Stack Developer</span>
+      <span class="badge green">B.Tech CSE '26</span>
+      <span class="badge">Available for Roles</span>
+    </div>
+    <h1 class="hero-name">Jagrat <span>Pandya</span></h1>
+    <p class="hero-title" id="hero-title">Building products that are fast, beautiful, and purposeful<span class="typing-cursor"></span></p>
+    <p class="hero-desc">Computer Engineering student at PDEU · crafting end-to-end web experiences with React, Node.js, Spring Boot, and everything in between.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View Projects</button>
+      <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in Touch</button>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-dot"></div>
+    <div class="scroll-dot" style="opacity:0.6"></div>
+    <div class="scroll-dot" style="opacity:0.3"></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about">
+  <div class="section animate-in">
+    <div class="section-label">Who I am</div>
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a final-year Computer Engineering student at Pandit Deendayal Energy University, Gandhinagar — building full-stack web applications that solve real problems and scale well.</p>
+        <p>With hands-on internship experience at <strong>18Verticals</strong>, I've shipped production-ready systems — from patient management platforms to payment integrations. I care deeply about clean code, thoughtful UI, and systems that actually work.</p>
+        <p>Outside of code, I've contributed to community impact through <span class="code-accent">SnehShilp NGO</span> — coordinating food distribution for underprivileged families. Impact-driven work fuels me.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card animate-in">
+          <div class="stat-num">8.9</div>
+          <div class="stat-label">CGPA (Current)</div>
+        </div>
+        <div class="stat-card animate-in">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Full-Stack Projects</div>
+        </div>
+        <div class="stat-card animate-in">
+          <div class="stat-num">92%</div>
+          <div class="stat-label">Class 12 Score</div>
+        </div>
+        <div class="stat-card animate-in">
+          <div class="stat-num">1</div>
+          <div class="stat-label">Industry Internship</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<div id="skills">
+  <div class="section animate-in">
+    <div class="section-label">What I work with</div>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-container">
+      <div class="skill-category animate-in">
+        <div class="cat-header">
+          <div class="cat-icon" style="background:#f0efff">💻</div>
+          <div class="cat-title">Languages</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">HTML5</span>
+          <span class="skill-tag">CSS3</span>
+        </div>
+      </div>
+      <div class="skill-category animate-in">
+        <div class="cat-header">
+          <div class="cat-icon" style="background:#E1F5EE">⚙️</div>
+          <div class="cat-title">Frameworks & Runtime</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag teal">React.js</span>
+          <span class="skill-tag teal">Node.js</span>
+          <span class="skill-tag teal">Express.js</span>
+          <span class="skill-tag teal">Spring Boot</span>
+          <span class="skill-tag teal">Bootstrap</span>
+        </div>
+      </div>
+      <div class="skill-category animate-in">
+        <div class="cat-header">
+          <div class="cat-icon" style="background:#FAEEDA">🗄️</div>
+          <div class="cat-title">Databases & Tools</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag amber">MySQL</span>
+          <span class="skill-tag amber">REST APIs</span>
+          <span class="skill-tag amber">jsPDF</span>
+          <span class="skill-tag amber">Razorpay</span>
+          <span class="skill-tag amber">Git / GitHub</span>
+        </div>
+      </div>
+      <div class="skill-category animate-in">
+        <div class="cat-header">
+          <div class="cat-icon" style="background:#FAECE7">🔗</div>
+          <div class="cat-title">Architecture</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag coral">Full-Stack Dev</span>
+          <span class="skill-tag coral">Role-Based Auth</span>
+          <span class="skill-tag coral">MVC Pattern</span>
+          <span class="skill-tag coral">Payment Integration</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.1rem;font-weight:600;color:var(--text);margin:2.5rem 0 0.5rem">Soft Skills & Mindset</h3>
+    <div class="soft-skills-grid">
+      <div class="soft-card animate-in">
+        <div class="soft-icon">🧩</div>
+        <div class="soft-name">Problem Solving</div>
+        <div class="soft-desc">LeetCode-sharpened algorithmic thinking applied to real engineering challenges</div>
+      </div>
+      <div class="soft-card animate-in">
+        <div class="soft-icon">🤝</div>
+        <div class="soft-name">Team Collaboration</div>
+        <div class="soft-desc">Experience in team-based projects and NGO coordination with diverse groups</div>
+      </div>
+      <div class="soft-card animate-in">
+        <div class="soft-icon">📢</div>
+        <div class="soft-name">Communication</div>
+        <div class="soft-desc">Clear technical and inter-personal communication across stakeholder levels</div>
+      </div>
+      <div class="soft-card animate-in">
+        <div class="soft-icon">📦</div>
+        <div class="soft-name">Organization</div>
+        <div class="soft-desc">Structured planning and route optimisation from field-level NGO work</div>
+      </div>
+      <div class="soft-card animate-in">
+        <div class="soft-icon">🚀</div>
+        <div class="soft-name">Fast Learner</div>
+        <div class="soft-desc">Picked up Spring Boot, Razorpay, and jsPDF integrations on the job within days</div>
+      </div>
+      <div class="soft-card animate-in">
+        <div class="soft-icon">🎯</div>
+        <div class="soft-name">Ownership</div>
+        <div class="soft-desc">End-to-end accountability from architecture decisions to final deployment</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<div id="experience">
+  <div class="section animate-in">
+    <div class="section-label">Where I've worked</div>
+    <h2 class="section-title">Experience</h2>
+    <div class="exp-card animate-in">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Software Developer Intern</div>
+          <div class="exp-company">18Verticals</div>
+        </div>
+        <span class="exp-date">May 2025 – July 2025</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Built a full-stack <strong>Patient Management System</strong> with Node.js, React, Express, and MySQL — covering doctor schedules, appointments, and prescriptions</li>
+        <li>Designed and implemented <strong>role-based authentication</strong> with granular access control for patients, doctors, and admin staff</li>
+        <li>Integrated <strong>Razorpay payment gateway</strong> for seamless online consultation booking and billing workflows</li>
+        <li>Used <strong>jsPDF</strong> to auto-generate downloadable appointment receipts and prescription PDFs for patients</li>
+      </ul>
+    </div>
+
+    <div style="margin-top:1.5rem" class="exp-card animate-in">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Community Volunteer</div>
+          <div class="exp-company">SnehShilp Foundation (NGO)</div>
+        </div>
+        <span class="exp-date">June 2023 – July 2023</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Coordinated with local households and restaurants to collect surplus food for underprivileged families across Ahmedabad</li>
+        <li>Helped plan optimal delivery routes, ensuring timely and safe food distribution under tight logistical constraints</li>
+        <li>Strengthened teamwork, on-ground communication, and organisational skills through direct field involvement</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<div id="projects">
+  <div class="section animate-in">
+    <div class="section-label">Things I've built</div>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+      <div class="proj-card animate-in">
+        <div class="proj-icon" style="background:#f0efff">🍽️</div>
+        <div class="proj-name">Delicious Restaurant & Drive-Thru</div>
+        <div class="proj-stack">
+          <span class="stack-pill">React</span>
+          <span class="stack-pill">Node.js</span>
+          <span class="stack-pill">Express</span>
+          <span class="stack-pill">MySQL</span>
+        </div>
+        <div class="proj-desc">Responsive full-stack restaurant platform with real-time order tracking, reservation management, and drive-thru scheduling logic. Built backend APIs for dynamic menu handling and conflict resolution.</div>
+        <a class="proj-link" href="https://github.com/Jagrat-27/Delicious-Restaurant-Drive-Thru" target="_blank">View on GitHub →</a>
+      </div>
+      <div class="proj-card animate-in">
+        <div class="proj-icon" style="background:#E1F5EE">🛒</div>
+        <div class="proj-name">E-Commerce Platform</div>
+        <div class="proj-stack">
+          <span class="stack-pill">React</span>
+          <span class="stack-pill">Spring Boot</span>
+          <span class="stack-pill">MySQL</span>
+          <span class="stack-pill">REST API</span>
+        </div>
+        <div class="proj-desc">Full-stack e-commerce solution with product browsing, cart management, and secure checkout. Integrated REST APIs for user auth and order lifecycle. MySQL-backed product catalog and order history.</div>
+        <a class="proj-link" href="https://github.com/Jagrat-27/Ecommerce-Website" target="_blank">View on GitHub →</a>
+      </div>
+      <div class="proj-card animate-in">
+        <div class="proj-icon" style="background:#FAEEDA">🌤️</div>
+        <div class="proj-name">Weather Website</div>
+        <div class="proj-stack">
+          <span class="stack-pill">HTML</span>
+          <span class="stack-pill">CSS</span>
+          <span class="stack-pill">JavaScript</span>
+          <span class="stack-pill">API</span>
+        </div>
+        <div class="proj-desc">Responsive weather app displaying real-time temperature, humidity, and wind speed for any city via external API integration. Designed with clean, accessible UI across all devices.</div>
+        <a class="proj-link" href="https://github.com/Jagrat-27/Weather-App" target="_blank">View on GitHub →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<div id="education">
+  <div class="section animate-in">
+    <div class="section-label">Academic background</div>
+    <h2 class="section-title">Education</h2>
+    <div style="display:flex;flex-direction:column;gap:1.25rem">
+      <div class="edu-card animate-in">
+        <div class="edu-icon">🎓</div>
+        <div>
+          <div class="edu-degree">B.Tech in Computer Engineering</div>
+          <div class="edu-school">Pandit Deendayal Energy University, Gandhinagar</div>
+          <div class="edu-meta">
+            <span class="edu-pill">Aug 2022 – May 2026</span>
+            <span class="edu-pill highlight">CGPA: 8.9</span>
+          </div>
+        </div>
+      </div>
+      <div class="edu-card animate-in">
+        <div class="edu-icon">📚</div>
+        <div>
+          <div class="edu-degree">Class 12 (Science)</div>
+          <div class="edu-school">Shiv Ashish School, Ahmedabad</div>
+          <div class="edu-meta">
+            <span class="edu-pill">Apr 2021 – May 2022</span>
+            <span class="edu-pill highlight">92%</span>
+          </div>
+        </div>
+      </div>
+      <div class="edu-card animate-in">
+        <div class="edu-icon">🏫</div>
+        <div>
+          <div class="edu-degree">Class 10</div>
+          <div class="edu-school">Shiv Ashish School, Ahmedabad</div>
+          <div class="edu-meta">
+            <span class="edu-pill">Apr 2019 – May 2020</span>
+            <span class="edu-pill highlight">92%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="contact-section">
+  <h2>Let's build something great</h2>
+  <p>Open to full-time roles, internships, and interesting collaborations</p>
+  <div class="contact-links">
+    <a class="contact-btn" href="mailto:jagratpandya36@gmail.com">
+      <span class="c-icon">✉️</span> jagratpandya36@gmail.com
+    </a>
+    <a class="contact-btn" href="https://www.linkedin.com/in/jagrat-pandya-141b4a19a/" target="_blank">
+      <span class="c-icon">🔗</span> linkedin.com/in/Jagrat-27
+    </a>
+    <a class="contact-btn" href="https://github.com/Jagrat-27" target="_blank">
+      <span class="c-icon">💻</span> github.com/Jagrat-27
+    </a>
+    <a class="contact-btn" href="https://leetcode.com/u/Jagrat-27" target="_blank">
+      <span class="c-icon">🧩</span> LeetCode
+    </a>
+    <a class="contact-btn" href="tel:8849464393">
+      <span class="c-icon">📱</span> +91 8849464393
+    </a>
+  </div>
+</div>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.animate-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
